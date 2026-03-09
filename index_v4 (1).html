@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Discovery Produit — Freelance.com</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F5F7FA;--bg2:#EDF0F4;--bg3:#FFFFFF;
+  --glass:rgba(255,255,255,.7);--glass-border:rgba(0,0,0,.06);--glass-hover:rgba(255,255,255,.9);
+  --shadow:0 1px 3px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.03);
+  --text:#0F172A;--text2:#475569;--text3:#94A3B8;
+  --blue:#003CC2;--blue-glow:rgba(0,60,194,.12);
+  --amber:#F59E0B;--amber-glow:rgba(245,158,11,.08);
+  --fire:#EF4444;--fire-glow:rgba(239,68,68,.05);
+  --green:#10B981;--green-glow:rgba(16,185,129,.1);
+  --purple:#003CC2;
+  --font:'Inter',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+html{font-size:16px;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* ── GLOW BG ── */
+body::before{content:'';position:fixed;top:-20%;left:-10%;width:50%;height:50%;background:radial-gradient(circle,rgba(0,60,194,.03) 0%,transparent 70%);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;bottom:-20%;right:-10%;width:50%;height:50%;background:radial-gradient(circle,rgba(245,158,11,.02) 0%,transparent 70%);pointer-events:none;z-index:0}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.8rem 2rem;display:flex;align-items:center;gap:2rem;background:rgba(245,247,250,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+nav .logo{font-weight:800;font-size:.85rem;letter-spacing:.05em;color:var(--blue)}
+nav a{font-size:.75rem;color:var(--text3);text-decoration:none;transition:color .2s;letter-spacing:.02em}
+nav a:hover,nav a.active{color:var(--text)}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:6rem 2rem}
+.section-label{display:inline-block;font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);padding:.35rem .85rem;border:1px solid rgba(0,60,194,.15);border-radius:100px;margin-bottom:1.2rem;background:var(--blue-glow)}
+.section-title{font-size:2.2rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:.5rem}
+.section-sub{font-size:1rem;color:var(--text2);margin-bottom:2.5rem;max-width:600px}
+.gradient-text{background:linear-gradient(135deg,var(--blue),var(--blue),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── HERO ── */
+#hero{padding:10rem 2rem 6rem;text-align:center}
+#hero h1{font-size:3.2rem;font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-bottom:1rem}
+#hero p{font-size:1.1rem;color:var(--text2);margin-bottom:3rem;font-weight:300}
+.hero-metrics{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;max-width:900px;margin:0 auto}
+.hero-metric{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.2rem 1.5rem;min-width:140px;text-align:center;transition:all .3s var(--ease);box-shadow:var(--shadow)}
+.hero-metric:hover{background:var(--glass-hover);border-color:rgba(0,0,0,.1);transform:translateY(-2px)}
+.hero-metric .hm-val{font-size:1.8rem;font-weight:800;display:block;margin-bottom:.15rem}
+.hero-metric .hm-label{font-size:.7rem;color:var(--text3);letter-spacing:.03em}
+
+/* ── GLASS CARD ── */
+.glass{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.6rem;transition:all .3s var(--ease);box-shadow:var(--shadow)}
+.glass:hover{background:var(--glass-hover);border-color:rgba(0,0,0,.1)}
+.glass-grid{display:grid;gap:1rem}
+.glass-grid-3{grid-template-columns:repeat(3,1fr)}
+.glass-grid-4{grid-template-columns:repeat(4,1fr)}
+.glass-grid-2{grid-template-columns:repeat(2,1fr)}
+.glass h3{font-size:.95rem;font-weight:700;margin-bottom:.6rem}
+.glass p{font-size:.85rem;color:var(--text2);line-height:1.6}
+
+/* ── SIGNAL CARD (validated features) ── */
+.signal-card{padding:1.4rem 1.6rem;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.signal-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.signal-card .signal-desc{font-size:.72rem;color:var(--text2);margin-bottom:.4rem;line-height:1.5;flex:1}
+.signal-card.valid::before{background:linear-gradient(90deg,var(--green),var(--blue))}
+.signal-card.partial::before{background:linear-gradient(90deg,var(--amber),transparent);opacity:.5}
+.signal-freq{font-size:2.4rem;font-weight:900;line-height:1;margin-bottom:.1rem}
+.signal-pct{font-size:.75rem;color:var(--text3);margin-bottom:.6rem}
+.signal-name{font-size:.88rem;font-weight:600;margin-bottom:.4rem}
+.signal-meta{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.signal-badge{font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:6px;border:1px solid}
+.badge-cat{border-color:rgba(0,60,194,.15);color:var(--blue);background:var(--blue-glow)}
+.badge-diff{border-color:rgba(245,158,11,.2);color:var(--amber);background:var(--amber-glow)}
+.badge-ts{border-color:rgba(100,116,139,.2);color:var(--text3);background:rgba(100,116,139,.06)}
+
+/* ── FREQUENCY BAR ── */
+.freq-bar{height:4px;background:rgba(0,0,0,.04);border-radius:2px;margin-top:.8rem;overflow:hidden}
+.freq-fill{height:100%;border-radius:2px;transition:width .8s var(--ease)}
+
+/* ── VERBATIM ── */
+.verbatim{position:relative;padding:1.8rem 2rem;margin:2rem 0;background:linear-gradient(135deg,#0F172A,#1E293B);border:none;border-left:3px solid var(--blue);border-radius:16px;overflow:hidden}
+.verbatim::before{content:'"';position:absolute;top:-.2rem;left:1rem;font-size:5rem;font-weight:900;color:rgba(0,60,194,.12);line-height:1;font-family:Georgia,serif}
+.verbatim q{display:block;font-size:1.05rem;font-weight:500;font-style:italic;line-height:1.7;margin-left:1.5rem;quotes:none;color:#FFFFFF}
+.verbatim .v-src{font-size:.72rem;color:rgba(255,255,255,.5);margin-top:.6rem;margin-left:1.5rem;font-style:normal}
+
+/* ── JOURNEY TIMELINE ── */
+.journey-step{display:grid;grid-template-columns:50px 1fr 120px 80px;align-items:center;gap:1rem;padding:.75rem 1rem;border-radius:12px;margin:.25rem 0;transition:background .2s}
+.journey-step:hover{background:var(--glass)}
+.journey-step.is-fire{background:var(--fire-glow);border:1px solid rgba(239,68,68,.08)}
+.js-num{font-size:.75rem;font-weight:700;color:var(--text3);text-align:center}
+.js-name{font-size:.85rem;font-weight:500}
+.js-bar{height:8px;background:rgba(0,0,0,.04);border-radius:4px;overflow:hidden}
+.js-bar-fill{height:100%;border-radius:4px}
+.js-fire{font-size:.82rem;font-weight:700;text-align:right}
+
+/* ── ROADMAP ITEM ── */
+.road-item{display:grid;grid-template-columns:36px 1fr 60px 100px;align-items:start;gap:1rem;padding:.8rem 1.2rem;border-radius:12px;margin:.3rem 0;border:1px solid transparent;transition:all .2s}
+.road-item:hover{background:var(--glass);border-color:var(--glass-border)}
+.road-item.top3{background:var(--amber-glow);border-color:rgba(245,158,11,.1)}
+.road-rank{font-size:1.1rem;font-weight:800;text-align:center}
+.road-name{font-size:.85rem;font-weight:500}
+.road-freq{font-size:.78rem;color:var(--text3);text-align:center}
+.road-bar{height:8px;background:rgba(0,0,0,.04);border-radius:4px;overflow:hidden}
+.road-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--amber),var(--blue))}
+
+/* ── CONFIDENCE RING ── */
+.conf-visual{display:flex;align-items:center;gap:3rem;justify-content:center;margin:2rem 0}
+.conf-ring{position:relative;width:140px;height:140px}
+.conf-ring svg{transform:rotate(-90deg)}
+.conf-ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.conf-ring-val{font-size:1.6rem;font-weight:800}
+.conf-ring-sub{font-size:.65rem;color:var(--text3)}
+.conf-legend{display:flex;flex-direction:column;gap:.6rem}
+.conf-legend-item{display:flex;align-items:center;gap:.5rem;font-size:.82rem}
+.conf-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* ── RECO CARD ── */
+.reco{padding:2rem;position:relative;overflow:hidden}
+.reco::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;border-radius:2px}
+.reco-1::before{background:var(--amber)}
+.reco-2::before{background:var(--fire)}
+.reco-3::before{background:var(--blue)}
+.reco-num{font-size:3rem;font-weight:900;opacity:.12;position:absolute;top:.5rem;right:1.5rem;line-height:1}
+.reco .sizing{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.1em;padding:.25rem .65rem;border-radius:6px;margin-bottom:.6rem}
+.sizing-L{background:rgba(239,68,68,.15);color:var(--fire);border:1px solid rgba(239,68,68,.2)}
+.sizing-M{background:var(--amber-glow);color:var(--amber);border:1px solid rgba(245,158,11,.2)}
+.sizing-S{background:var(--green-glow);color:var(--green);border:1px solid rgba(16,185,129,.2)}
+
+/* ── TOGGLE ── */
+.tog-hd{cursor:pointer;padding:.8rem 1.2rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;margin:.4rem 0;font-weight:600;font-size:.82rem;display:flex;align-items:center;gap:.6rem;transition:all .2s var(--ease);user-select:none}
+.tog-hd:hover{background:var(--glass-hover);border-color:rgba(0,0,0,.1)}
+.tog-hd::after{content:'›';margin-left:auto;transition:transform .2s;font-size:1.1rem;color:var(--text3)}
+.tog-hd.open::after{transform:rotate(90deg)}
+.tog-ct{display:none;padding:.8rem .4rem}
+.tog-ct.open{display:block;animation:fadeUp .3s var(--ease)}
+
+/* ── ANNEX SECTION ── */
+.annex-section{margin-top:2rem;padding-top:2rem;border-top:1px solid var(--glass-border)}
+.annex-grid{display:grid;gap:.6rem}
+.annex-row{display:grid;grid-template-columns:1fr 60px 80px;align-items:center;padding:.5rem .8rem;border-radius:8px;font-size:.8rem;transition:background .15s}
+.annex-row:hover{background:var(--glass)}
+
+/* ── FRICTION ITEM ── */
+.friction{padding:.8rem 1rem;border-left:2px solid var(--fire);margin:.35rem 0;background:var(--fire-glow);border-radius:0 10px 10px 0;font-size:.82rem;line-height:1.6}
+.friction strong{color:var(--fire);font-family:var(--font);font-size:.72rem;letter-spacing:.03em}
+.friction .f-src{color:var(--text3);font-size:.7rem}
+.friction .f-cat{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.08em;padding:.1rem .4rem;border-radius:4px;background:var(--blue-glow);color:var(--blue);margin-left:.3rem}
+.friction .f-rev{color:var(--text2);font-style:italic;margin-top:.2rem;font-size:.78rem}
+
+/* ── CALLOUT ── */
+.callout{background:var(--amber-glow);border:1px solid rgba(245,158,11,.12);border-radius:12px;padding:.8rem 1.2rem;font-size:.82rem;color:#92400E;margin:1rem 0}
+
+/* ── UTILS ── */
+.mt-1{margin-top:.5rem}.mt-2{margin-top:1rem}.mt-3{margin-top:1.5rem}.mt-4{margin-top:2rem}
+.text-fire{color:var(--fire)}.text-green{color:var(--green)}.text-amber{color:var(--amber)}.text-cyan{color:var(--blue)}.text-muted{color:var(--text3)}
+.font-mono{font-variant-numeric:tabular-nums}
+.divider{height:1px;background:var(--glass-border);margin:3rem 0}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+  .glass-grid-3,.glass-grid-4{grid-template-columns:1fr}
+  .glass-grid-2{grid-template-columns:1fr}
+  .hero-metrics{flex-direction:column;align-items:center}
+  .journey-step{grid-template-columns:40px 1fr 80px 50px}
+  .road-item{grid-template-columns:30px 1fr 50px 80px}
+  #hero h1{font-size:2rem}
+  section{padding:4rem 1.2rem}
+}
+@media print{
+  nav{display:none}
+  section{page-break-inside:avoid;padding:2rem 1rem}
+  body::before,body::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1);border-radius:3px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" style="display:flex;align-items:center;gap:.6rem"><span style="font-weight:800;font-size:.85rem;color:var(--text);letter-spacing:-.01em">freelance<span style="color:var(--blue)">.com</span></span> <span style="opacity:.2;font-weight:300;margin:0 .1rem">|</span> <span style="font-weight:700;font-size:.75rem;letter-spacing:.08em;color:var(--blue)">DISCOVERY</span></div>
+  <a href="#hero">Titre</a>
+  <a href="#resume">Résumé</a>
+  <a href="#signaux">Signaux</a>
+  <a href="#parcours">Parcours</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#limites">Limites</a>
+  <a href="#recos">Recos</a>
+  <a href="#annexes" style="margin-left:auto;border:1px solid var(--glass-border);padding:.3rem .7rem;border-radius:6px">Annexes ↓</a>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="section-label">Consolidation AO grands comptes · Mars 2026</div>
+  <h1>Ce que 18 appels d'offres<br>nous disent sur <span class="gradient-text">le produit</span></h1>
+  <p>La voix des clients grands comptes, extraite de leurs AO — dans leurs mots, pas les nôtres.</p>
+  <div class="hero-metrics">
+    <div class="hero-metric"><span class="hm-val" style="color:var(--blue)">18</span><span class="hm-label">dossiers analysés</span></div>
+    <div class="hero-metric"><span class="hm-val" style="color:var(--fire)">94</span><span class="hm-label">frictions 🔥</span></div>
+    <div class="hero-metric"><span class="hm-val">262</span><span class="hm-label">features identifiées</span></div>
+    <div class="hero-metric"><span class="hm-val" style="color:var(--green)">14<span style="font-size:1rem;opacity:.4">/18</span></span><span class="hm-label">design partners</span></div>
+  </div>
+</section>
+
+<!-- ══════════════ RÉSUMÉ EXÉCUTIF ══════════════ -->
+<section id="resume">
+  <div class="section-label">En résumé</div>
+  <div class="section-title">Le marché demande une <span class="gradient-text">plateforme</span>, pas un intermédiaire</div>
+  <div class="section-sub">3 signaux convergents issus de 18 dossiers.</div>
+
+  <div class="glass-grid glass-grid-3">
+    <div class="glass" style="border-top:2px solid var(--green)">
+      <h3 style="color:var(--green)">4 besoins validés</h3>
+      <p style="font-size:.72rem;color:var(--text3);margin-bottom:.8rem">Fréquence ≥ 60% sur 18 dossiers</p>
+      <div style="display:flex;flex-direction:column;gap:.5rem">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem">🏗️ Compliance continue</span><span class="font-mono text-muted" style="font-size:.78rem">18/18</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem">💎 Dashboard KPI</span><span class="font-mono text-muted" style="font-size:.78rem">16/18</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem">💎 Vivier actif</span><span class="font-mono text-muted" style="font-size:.78rem">15/18</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem">💎 Matching IA</span><span class="font-mono text-muted" style="font-size:.78rem">12/18</span></div>
+      </div>
+    </div>
+
+    <div class="glass" style="border-top:2px solid var(--fire)">
+      <h3 style="color:var(--fire)">5 étapes où ça coince</h3>
+      <p style="font-size:.72rem;color:var(--text3);margin-bottom:.8rem">Là où les clients expriment le plus de douleur dans le parcours</p>
+      <div style="display:flex;flex-direction:column;gap:.7rem">
+        <div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem;font-weight:600">Contractualisation</span><span class="font-mono text-fire" style="font-size:.82rem;font-weight:700">16 🔥</span></div><div style="font-size:.7rem;color:var(--text2);margin-top:.1rem">Prix gelés 5 ans, résiliation sans indemnité, cession PI totale, sous-traitance plafonnée — les clauses imposées éliminent les prestataires non préparés.</div></div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem;font-weight:600">Sourcing / Matching</span><span class="font-mono text-fire" style="font-size:.82rem;font-weight:700">13 🔥</span></div><div style="font-size:.7rem;color:var(--text2);margin-top:.1rem">Vivier insuffisant sur les profils demandés, couverture géographique incomplète, pas de matching algorithmique — le client ne reçoit pas les bons profils assez vite.</div></div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem;font-weight:600">Onboarding</span><span class="font-mono text-fire" style="font-size:.82rem;font-weight:700">11 🔥</span></div><div style="font-size:.7rem;color:var(--text2);margin-top:.1rem">Collecte de documents trop lente (NDA, habilitations, RGPD, badge sécurité), vérifications manuelles — la mission ne démarre pas faute de compliance.</div></div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem;font-weight:600">Exécution mission</span><span class="font-mono text-fire" style="font-size:.82rem;font-weight:700">9 🔥</span></div><div style="font-size:.7rem;color:var(--text2);margin-top:.1rem">Remplacement trop lent en cas de défaillance FL, pénalités lourdes par jour de retard, obligation de résultat — le Hub porte le risque opérationnel seul.</div></div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:.82rem;font-weight:600">Facturation</span><span class="font-mono text-fire" style="font-size:.82rem;font-weight:700">7 🔥</span></div><div style="font-size:.7rem;color:var(--text2);margin-top:.1rem">Délais de paiement client 60 jours, avance de trésorerie au FL exigée, intégration Chorus Pro / Basware obligatoire — le cash flow devient un enjeu structurel.</div></div>
+      </div>
+    </div>
+
+    <div class="glass" style="border-top:2px solid var(--amber)">
+      <h3 style="color:var(--amber)">Le différenciateur</h3>
+      <p style="font-size:.72rem;color:var(--text3);margin-bottom:.8rem">Trio 💎 que le marché valorise</p>
+      <div style="font-size:1.3rem;font-weight:800;line-height:1.5;margin-top:.5rem">
+        Matching IA<br>+ Vivier actif<br>+ Dashboard KPI
+      </div>
+      <p class="mt-2" style="font-size:.78rem;color:var(--text3)">56% du score différenciateur concentré sur 3 features</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SIGNAUX VALIDÉS ══════════════ -->
+<section id="signaux">
+  <div class="section-label">Signaux validés par le marché</div>
+  <div class="section-title">4 certitudes, 7 hypothèses fortes</div>
+  <div class="section-sub">Seuil de validation : fréquence ≥ 60% sur 18 dossiers</div>
+
+  <div class="glass-grid glass-grid-4">
+    <div class="glass signal-card valid">
+      <div class="signal-freq" style="color:var(--green)">18<span style="font-size:1rem;opacity:.4">/18</span></div>
+      <div class="signal-pct">100%</div>
+      <div class="signal-name">Compliance continue</div>
+      <div class="signal-desc">Vérification automatique et permanente des documents freelance : URSSAF, assurance RC Pro, KBIS, vigilance, RGPD — avec alertes avant expiration.</div>
+      <div class="signal-meta"><span class="signal-badge badge-cat">CONFORMITÉ</span><span class="signal-badge badge-ts">🏗️ Prérequis éliminatoire</span></div>
+      <div class="freq-bar"><div class="freq-fill" style="width:100%;background:var(--green)"></div></div>
+    </div>
+    <div class="glass signal-card valid">
+      <div class="signal-freq" style="color:var(--blue)">16<span style="font-size:1rem;opacity:.4">/18</span></div>
+      <div class="signal-pct">89% · Score 7.3</div>
+      <div class="signal-name">Dashboard KPI temps réel</div>
+      <div class="signal-desc">Tableau de bord consolidé pour le client : suivi des missions en cours, délais de réponse, taux de transformation, conformité — mis à jour en temps réel, pas en reporting mensuel PDF.</div>
+      <div class="signal-meta"><span class="signal-badge badge-cat">REPORTING</span><span class="signal-badge badge-diff">💎 Diff.</span></div>
+      <div class="freq-bar"><div class="freq-fill" style="width:89%;background:var(--blue)"></div></div>
+    </div>
+    <div class="glass signal-card valid">
+      <div class="signal-freq" style="color:var(--blue)">15<span style="font-size:1rem;opacity:.4">/18</span></div>
+      <div class="signal-pct">83% · Score 8.0</div>
+      <div class="signal-name">Vivier actif / relance auto</div>
+      <div class="signal-desc">Base de freelances dont la disponibilité est actualisée en continu par relances automatiques — le Hub propose des profils « chauds » prêts à démarrer, pas des CV dormants.</div>
+      <div class="signal-meta"><span class="signal-badge badge-cat">SOURCING</span><span class="signal-badge badge-diff">💎 Diff.</span></div>
+      <div class="freq-bar"><div class="freq-fill" style="width:83%;background:var(--blue)"></div></div>
+    </div>
+    <div class="glass signal-card valid">
+      <div class="signal-freq" style="color:var(--amber)">12<span style="font-size:1rem;opacity:.4">/18</span></div>
+      <div class="signal-pct">67% · Score 9.7</div>
+      <div class="signal-name">Matching IA / scoring</div>
+      <div class="signal-desc">Algorithme qui croise automatiquement le besoin client (compétences, séniorité, localisation, stack technique) avec le vivier pour proposer les profils les plus pertinents — scoring de compatibilité, pas tri manuel.</div>
+      <div class="signal-meta"><span class="signal-badge badge-cat">SOURCING</span><span class="signal-badge badge-diff">💎 Diff.</span></div>
+      <div class="freq-bar"><div class="freq-fill" style="width:67%;background:var(--amber)"></div></div>
+    </div>
+  </div>
+
+  <div class="verbatim mt-3">
+    <q>La contractualisation actuelle ne sécurise pas l'accès à ces experts</q>
+    <div class="v-src">— ADP, CCTP §1.1.1</div>
+  </div>
+
+  <div class="callout">⚠ La compliance (18/18) est demandée par tous les clients, mais elle ne fait pas gagner un AO — elle évite juste de le perdre. Ce sont les 3 features 💎 (Matching IA, Vivier actif, Dashboard KPI) qui font la différence dans les critères de sélection.</div>
+
+  <!-- Partial signals -->
+  <p class="mt-3" style="font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.8rem">🔄 Signaux partiels — 30-59%</p>
+  <div class="glass-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">
+    <div class="glass signal-card partial" style="padding:1rem 1.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="signal-name" style="font-size:.8rem">Paiement anticipé FL</span><span class="font-mono text-muted" style="font-size:.75rem">10/18 · 56%</span></div>
+      <div style="font-size:.7rem;color:var(--text2);margin-top:.3rem;line-height:1.4">Le Hub avance le paiement au freelance avant d'être payé par le client (ex : 15 jours chez ADP vs 60 jours délai client). Réduit le risque de trésorerie du FL et fidélise le vivier.</div>
+      <div class="freq-bar" style="margin-top:.5rem"><div class="freq-fill" style="width:56%;background:var(--amber);opacity:.5"></div></div>
+    </div>
+    <div class="glass signal-card partial" style="padding:1rem 1.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="signal-name" style="font-size:.8rem">Pricing transparent</span><span class="font-mono text-muted" style="font-size:.75rem">10/18 · 56%</span></div>
+      <div style="font-size:.7rem;color:var(--text2);margin-top:.3rem;line-height:1.4">Décomposition visible du prix : TJM freelance + mark-up Hub séparé. Le client voit exactement ce que touche le FL et ce que prend l'intermédiaire (ex : RATP impose 3 colonnes BPU distinctes).</div>
+      <div class="freq-bar" style="margin-top:.5rem"><div class="freq-fill" style="width:56%;background:var(--amber);opacity:.5"></div></div>
+    </div>
+    <div class="glass signal-card partial" style="padding:1rem 1.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="signal-name" style="font-size:.8rem">Shortlist auto / SLA</span><span class="font-mono text-muted" style="font-size:.75rem">9/18 · 50%</span></div>
+      <div style="font-size:.7rem;color:var(--text2);margin-top:.3rem;line-height:1.4">Génération automatique d'une liste restreinte de profils qualifiés dans un délai garanti (ex : 3 CV en 48h), avec engagement contractuel de réactivité.</div>
+      <div class="freq-bar" style="margin-top:.5rem"><div class="freq-fill" style="width:50%;background:var(--amber);opacity:.5"></div></div>
+    </div>
+    <div class="glass signal-card partial" style="padding:1rem 1.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="signal-name" style="font-size:.8rem">Conformité SSI / cyber</span><span class="font-mono text-muted" style="font-size:.75rem">9/18 · 50%</span></div>
+      <div style="font-size:.7rem;color:var(--text2);margin-top:.3rem;line-height:1.4">Respect des exigences sécurité SI du client : questionnaire cyber, ISO 27001/27002, DORA, SSO (OKTA/SAML), pentests, chiffrement. Éliminatoire chez les clients OIV ou régulés (ADP, Klésia, ENGIE).</div>
+      <div class="freq-bar" style="margin-top:.5rem"><div class="freq-fill" style="width:50%;background:var(--amber);opacity:.5"></div></div>
+    </div>
+    <div class="glass signal-card partial" style="padding:1rem 1.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="signal-name" style="font-size:.8rem">Clauses PI / cession</span><span class="font-mono text-muted" style="font-size:.75rem">8/18 · 44%</span></div>
+      <div style="font-size:.7rem;color:var(--text2);margin-top:.3rem;line-height:1.4">Transfert de propriété intellectuelle du freelance vers le client final. Souvent cession exclusive et totale, parfois valorisée dans le prix (ex : Hermès = 1/3 du prix).</div>
+      <div class="freq-bar" style="margin-top:.5rem"><div class="freq-fill" style="width:44%;background:var(--amber);opacity:.5"></div></div>
+    </div>
+    <div class="glass signal-card partial" style="padding:1rem 1.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="signal-name" style="font-size:.8rem">Portail soumission CV</span><span class="font-mono text-muted" style="font-size:.75rem">8/18 · 44%</span></div>
+      <div style="font-size:.7rem;color:var(--text2);margin-top:.3rem;line-height:1.4">Interface digitale où le Hub soumet les profils freelances au client — CV standardisé, dossier compétences homogène, limite de profils par besoin (ex : 3 max chez Klésia).</div>
+      <div class="freq-bar" style="margin-top:.5rem"><div class="freq-fill" style="width:44%;background:var(--amber);opacity:.5"></div></div>
+    </div>
+    <div class="glass signal-card partial" style="padding:1rem 1.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="signal-name" style="font-size:.8rem">Onboarding compliance</span><span class="font-mono text-muted" style="font-size:.75rem">6/18 · 33%</span></div>
+      <div style="font-size:.7rem;color:var(--text2);margin-top:.3rem;line-height:1.4">Workflow automatisé d'intégration du freelance avant démarrage mission : collecte de documents (NDA, RGPD, Code of Conduct, habilitations), vérification, signature électronique — sans intervention manuelle.</div>
+      <div class="freq-bar" style="margin-top:.5rem"><div class="freq-fill" style="width:33%;background:var(--amber);opacity:.5"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PARCOURS ══════════════ -->
+<section id="parcours">
+  <div class="section-label">Parcours utilisateur</div>
+  <div class="section-title">5 étapes concentrent les <span class="text-fire">frictions critiques</span></div>
+  <div class="section-sub">11 étapes normalisées · 18 AO · Plus la barre est longue et rouge, plus les clients expriment de frictions critiques à cette étape</div>
+
+  <div class="glass" style="padding:1rem">
+    <div class="journey-step" style="opacity:.5;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)">
+      <div></div><div>Étape</div><div style="text-align:center">Intensité 🔥</div><div style="text-align:right">Fire</div>
+    </div>
+    <div class="journey-step"><div class="js-num">01</div><div class="js-name">Expression du besoin</div><div class="js-bar"><div class="js-bar-fill" style="width:31%;background:var(--amber)"></div></div><div class="js-fire font-mono">5</div></div>
+    <div class="journey-step"><div class="js-num">02</div><div class="js-name">Transmission Hub</div><div class="js-bar"><div class="js-bar-fill" style="width:25%;background:var(--amber)"></div></div><div class="js-fire font-mono">4</div></div>
+    <div class="journey-step is-fire"><div class="js-num" style="color:var(--fire)">03</div><div class="js-name" style="font-weight:700">Sourcing / Matching</div><div class="js-bar"><div class="js-bar-fill" style="width:81%;background:var(--fire)"></div></div><div class="js-fire font-mono text-fire" style="font-weight:800">13 🔥</div></div>
+    <div class="journey-step"><div class="js-num">04</div><div class="js-name">Présélection</div><div class="js-bar"><div class="js-bar-fill" style="width:25%;background:var(--text3)"></div></div><div class="js-fire font-mono">4</div></div>
+    <div class="journey-step"><div class="js-num">05</div><div class="js-name">Entretien / Sélection</div><div class="js-bar"><div class="js-bar-fill" style="width:31%;background:var(--amber)"></div></div><div class="js-fire font-mono">5</div></div>
+    <div class="journey-step is-fire"><div class="js-num" style="color:var(--fire)">06</div><div class="js-name" style="font-weight:700">Contractualisation</div><div class="js-bar"><div class="js-bar-fill" style="width:100%;background:var(--fire)"></div></div><div class="js-fire font-mono text-fire" style="font-weight:800">16 🔥</div></div>
+    <div class="journey-step is-fire"><div class="js-num" style="color:var(--fire)">07</div><div class="js-name" style="font-weight:700">Onboarding</div><div class="js-bar"><div class="js-bar-fill" style="width:69%;background:var(--fire)"></div></div><div class="js-fire font-mono text-fire" style="font-weight:800">11 🔥</div></div>
+    <div class="journey-step is-fire"><div class="js-num" style="color:var(--fire)">08</div><div class="js-name" style="font-weight:700">Exécution mission</div><div class="js-bar"><div class="js-bar-fill" style="width:56%;background:var(--fire)"></div></div><div class="js-fire font-mono text-fire" style="font-weight:800">9 🔥</div></div>
+    <div class="journey-step"><div class="js-num">09</div><div class="js-name">Suivi / Pilotage</div><div class="js-bar"><div class="js-bar-fill" style="width:31%;background:var(--amber)"></div></div><div class="js-fire font-mono">5</div></div>
+    <div class="journey-step"><div class="js-num">10</div><div class="js-name">Évaluation</div><div class="js-bar"><div class="js-bar-fill" style="width:19%;background:var(--text3)"></div></div><div class="js-fire font-mono">3</div></div>
+    <div class="journey-step is-fire"><div class="js-num" style="color:var(--fire)">11</div><div class="js-name" style="font-weight:700">Facturation / Paiement</div><div class="js-bar"><div class="js-bar-fill" style="width:44%;background:var(--fire)"></div></div><div class="js-fire font-mono text-fire" style="font-weight:800">7 🔥</div></div>
+  </div>
+
+  <div class="verbatim mt-3">
+    <q>Pénalité non libératoire équivalente au prix unitaire par jour de retard</q>
+    <div class="v-src">— BPCE 2026, Contrat §2.4 — 1 TJ/jour si remplacement >5j. Le client a monétisé sa douleur.</div>
+  </div>
+</section>
+
+<!-- ══════════════ ROADMAP 💎 ══════════════ -->
+<section id="roadmap">
+  <div class="section-label">Roadmap produit</div>
+  <div class="section-title">Les features <span class="text-amber">💎 différenciantes</span></div>
+  <div class="section-sub">Les features que les clients valorisent le plus dans leurs critères de sélection — triées par score cumulé sur 18 AO</div>
+
+  <div class="glass" style="padding:1rem">
+    <div class="road-item top3"><div class="road-rank text-amber">1</div><div class="road-name" style="font-weight:700">Matching IA / scoring multicritère<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Algorithme croisant besoin client × vivier FL sur plusieurs axes (compétences, séniorité, géo, stack, disponibilité) pour proposer les profils les plus pertinents avec un score de compatibilité.</div></div><div class="road-freq">12/18</div><div class="road-bar"><div class="road-bar-fill" style="width:100%"></div></div></div>
+    <div class="road-item top3"><div class="road-rank text-amber">2</div><div class="road-name" style="font-weight:700">Vivier actif / relance automatique<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Base de freelances maintenue à jour avec relances de disponibilité automatisées — le Hub propose des profils déjà « chauds », pas des CV froids à recontacter.</div></div><div class="road-freq">15/18</div><div class="road-bar"><div class="road-bar-fill" style="width:83%"></div></div></div>
+    <div class="road-item top3"><div class="road-rank text-amber">3</div><div class="road-name" style="font-weight:700">Dashboard KPI temps réel<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Cockpit client avec métriques clés : délais de réponse, taux de transformation, conformité des profils, missions en cours — actualisé en continu, pas un reporting mensuel statique.</div></div><div class="road-freq">16/18</div><div class="road-bar"><div class="road-bar-fill" style="width:79%"></div></div></div>
+    <div class="road-item"><div class="road-rank text-muted">4</div><div class="road-name">Portail soumission CV<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Espace digital de dépôt de candidatures freelance : CV formaté, dossier compétences standardisé, nombre limité de profils par besoin pour forcer la qualité.</div></div><div class="road-freq text-muted">8/18</div><div class="road-bar"><div class="road-bar-fill" style="width:50%"></div></div></div>
+    <div class="road-item"><div class="road-rank text-muted">5</div><div class="road-name">Shortlist auto / réactivité SLA<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Présélection automatique des meilleurs profils avec un engagement de délai contractuel (ex : 3 à 6 profils sous 48h chez RATP, 3 experts sous 5 jours chez DAE).</div></div><div class="road-freq text-muted">9/18</div><div class="road-bar"><div class="road-bar-fill" style="width:42%"></div></div></div>
+    <div class="road-item"><div class="road-rank text-muted">6</div><div class="road-name">Paiement anticipé FL<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Avance de trésorerie au freelance avant encaissement client — le Hub paie sous 15 jours même si le client paie à 60 jours. Fidélise le vivier et différencie vs ESN.</div></div><div class="road-freq text-muted">10/18</div><div class="road-bar"><div class="road-bar-fill" style="width:33%"></div></div></div>
+    <div class="road-item"><div class="road-rank text-muted">7</div><div class="road-name">Plateforme self-service<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Accès direct du client à la plateforme pour lancer ses demandes, suivre l'avancement et consulter son vivier — sans passer par un interlocuteur Hub à chaque étape.</div></div><div class="road-freq text-muted">4/18</div><div class="road-bar"><div class="road-bar-fill" style="width:22%"></div></div></div>
+    <div class="road-item"><div class="road-rank text-muted">8</div><div class="road-name">Notation post-mission / NPS<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Évaluation systématique du freelance après chaque mission par le prescripteur client — score de satisfaction qui alimente le ranking du vivier et la qualité des futures recommandations.</div></div><div class="road-freq text-muted">4/18</div><div class="road-bar"><div class="road-bar-fill" style="width:17%"></div></div></div>
+    <div class="road-item"><div class="road-rank text-muted">9</div><div class="road-name">Conduite du changement<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Accompagnement des équipes internes du client (managers, achats) pour adopter la plateforme — formation, support au démarrage, gestion de la résistance au changement (ex : Pernod Ricard a échoué avec des plateformes FL faute d'adoption interne).</div></div><div class="road-freq text-muted">3/18</div><div class="road-bar"><div class="road-bar-fill" style="width:16%"></div></div></div>
+  </div>
+
+  <div class="verbatim mt-3">
+    <q>Ces freelances ont été sourcés et portés par une quinzaine de sociétés</q>
+    <div class="v-src">— Hermès, CDC §2.2</div>
+  </div>
+
+  <div class="callout">Top 3 = 56% du score différenciateur concentré sur 3 features</div>
+
+  <div class="tog-hd mt-3" onclick="tog(this)">🏗️ PRÉREQUIS ÉLIMINATOIRES — 5 features (socle conformité, ne pas les avoir = disqualification)</div>
+  <div class="tog-ct">
+    <div class="glass" style="padding:.8rem">
+      <div class="road-item"><div class="road-rank text-muted">1</div><div class="road-name">Compliance continue<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Vérification permanente des documents FL (URSSAF, RC Pro, KBIS, vigilance, RGPD) avec alertes avant expiration — pas un contrôle ponctuel à l'entrée.</div></div><div class="road-freq">18/18</div><div class="road-bar"><div class="road-bar-fill" style="width:100%;background:var(--text3)"></div></div></div>
+      <div class="road-item"><div class="road-rank text-muted">2</div><div class="road-name">Conformité SSI / cyber<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Conformité aux exigences sécurité SI : ISO 27001/27002, DORA, questionnaires cyber, SSO (OKTA/SAML), pentests. Non-conformité = élimination chez les clients régulés.</div></div><div class="road-freq">9/18</div><div class="road-bar"><div class="road-bar-fill" style="width:16%;background:var(--text3)"></div></div></div>
+      <div class="road-item"><div class="road-rank text-muted">3</div><div class="road-name">Pricing transparent<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Décomposition visible du coût : TJM freelance + mark-up Hub séparé. Le client voit ce que touche le FL et ce que prend l'intermédiaire.</div></div><div class="road-freq">10/18</div><div class="road-bar"><div class="road-bar-fill" style="width:15%;background:var(--text3)"></div></div></div>
+      <div class="road-item"><div class="road-rank text-muted">4</div><div class="road-name">Clauses PI / cession<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Capacité à gérer contractuellement la cession de propriété intellectuelle du FL vers le client — souvent cession exclusive et totale, intégrée dans le flux de contractualisation.</div></div><div class="road-freq">8/18</div><div class="road-bar"><div class="road-bar-fill" style="width:8%;background:var(--text3)"></div></div></div>
+      <div class="road-item"><div class="road-rank text-muted">5</div><div class="road-name">Onboarding compliance auto<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Workflow automatisé d'intégration FL avant démarrage : collecte de docs (NDA, RGPD, Code of Conduct, habilitations), vérification et signature électronique sans intervention manuelle.</div></div><div class="road-freq">6/18</div><div class="road-bar"><div class="road-bar-fill" style="width:7%;background:var(--text3)"></div></div></div>
+    </div>
+  </div>
+
+  <div class="tog-hd" onclick="tog(this)">🔀 HYBRIDES — 3 features (différenciation par exécution)</div>
+  <div class="tog-ct">
+    <div class="glass" style="padding:.8rem">
+      <div class="road-item"><div class="road-rank text-muted">1</div><div class="road-name">Remplacement rapide / vivier backup<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Capacité à remplacer un freelance défaillant sous délai court (ex : pénalité 1%/jour chez RATP). Suppose un vivier de backup pré-qualifié prêt à être activé immédiatement.</div></div><div class="road-freq">5/18</div><div class="road-bar"><div class="road-bar-fill" style="width:40%;background:var(--purple)"></div></div></div>
+      <div class="road-item"><div class="road-rank text-muted">2</div><div class="road-name">NDA / signature électronique 1 clic<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Signature dématérialisée des accords de confidentialité et contrats en un clic — élimine les allers-retours PDF/email qui ralentissent le démarrage mission.</div></div><div class="road-freq">5/18</div><div class="road-bar"><div class="road-bar-fill" style="width:33%;background:var(--purple)"></div></div></div>
+      <div class="road-item"><div class="road-rank text-muted">3</div><div class="road-name">Pré-screening / qualification<div style="font-size:.7rem;font-weight:400;color:var(--text2);margin-top:.15rem">Vérification en amont des compétences et références du FL avant présentation au client — tests techniques, entretiens de validation, contrôle de séniorité réelle vs déclarative.</div></div><div class="road-freq">2/18</div><div class="road-bar"><div class="road-bar-fill" style="width:16%;background:var(--purple)"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ LIMITES ══════════════ -->
+<section id="limites">
+  <div class="section-label">Transparence</div>
+  <div class="section-title">Ce que ces données <span class="text-fire">ne disent pas</span></div>
+  <div class="section-sub">2 limites à connaître avant de décider.</div>
+
+  <div class="glass-grid glass-grid-2">
+    <div class="glass" style="border-top:2px solid var(--fire)"><h3 style="font-size:.85rem">Biais de source</h3><p style="font-size:.8rem">Ces AO sont rédigés par les directions achats, pas par les utilisateurs finaux (chefs de projet, managers). Les besoins exprimés reflètent ce que les achats formalisent, pas nécessairement ce qui bloque au quotidien côté opérationnel.</p></div>
+    <div class="glass" style="border-top:2px solid var(--fire)"><h3 style="font-size:.85rem">Zéro interview</h3><p style="font-size:.8rem">Les fréquences sont solides (18 AO, 94 frictions 🔥), mais aucune friction n'a été confrontée au terrain par un entretien utilisateur. On sait ce que les clients écrivent, pas encore ce qu'ils vivent.</p></div>
+  </div>
+
+  <div class="glass mt-4" style="max-width:700px;margin-left:auto;margin-right:auto;padding:2rem">
+    <h3 style="margin-bottom:.5rem">Ratio de confiance</h3>
+    <p style="font-size:.8rem;color:var(--text2);margin-bottom:1.2rem">D'où viennent les frictions identifiées ? Ce ratio mesure la traçabilité : une friction 🟢 <strong>verbatim</strong> est une citation directe extraite d'un document AO. Une friction 🟡 <strong>déduite</strong> est interprétée à partir du contexte sans citation exacte. Plus le vert est élevé, plus les données sont fiables.</p>
+    <div class="conf-visual">
+      <div class="conf-ring">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(0,0,0,.05)" stroke-width="10"/>
+          <circle cx="70" cy="70" r="58" fill="none" stroke="var(--green)" stroke-width="10" stroke-dasharray="322 365" stroke-linecap="round"/>
+          <circle cx="70" cy="70" r="58" fill="none" stroke="var(--amber)" stroke-width="10" stroke-dasharray="42 365" stroke-dashoffset="-322" stroke-linecap="round"/>
+        </svg>
+        <div class="conf-ring-label">
+          <div class="conf-ring-val text-green">88%</div>
+          <div class="conf-ring-sub">traçable</div>
+        </div>
+      </div>
+      <div class="conf-legend">
+        <div class="conf-legend-item"><div class="conf-dot" style="background:var(--green)"></div>🟢 222 citations directes des AO (88.4%)</div>
+        <div class="conf-legend-item"><div class="conf-dot" style="background:var(--amber)"></div>🟡 29 déduites du contexte (11.6%)</div>
+        <div class="conf-legend-item"><div class="conf-dot" style="background:var(--text3)"></div>🔴 0 supposées sans source (0%)</div>
+        <div class="conf-legend-item text-muted" style="font-size:.72rem">Sur 251 frictions retenues · 267 exclues car hors périmètre produit</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ RECOMMANDATIONS ══════════════ -->
+<section id="recos">
+  <div class="section-label">Décisions</div>
+  <div class="section-title">3 actions à <span class="gradient-text">prendre</span></div>
+  <div class="section-sub">Priorisées par impact et sizing.</div>
+
+  <div class="glass-grid" style="gap:1.2rem">
+    <div class="glass reco reco-1">
+      <div class="reco-num">01</div>
+      <div class="sizing sizing-L">SIZING L · 6+ MOIS</div>
+      <h3 style="font-size:1.1rem;margin-bottom:.5rem">INVESTIR sur Matching IA + Vivier + Dashboard KPI</h3>
+      <p>56% du score 💎 concentré sur 3 features · Validé par le marché à 67-89%</p>
+      <div class="verbatim" style="margin-top:1rem;padding:1.2rem 1.5rem">
+        <q style="font-size:.9rem">Coverage of needs in terms of profiles and technologies [...] being the most important aspects</q>
+        <div class="v-src">— ENGIE, CofRFP p.9 — matrice 42 profils × 140 technos × 23 pays</div>
+      </div>
+    </div>
+
+    <div class="glass reco reco-2">
+      <div class="reco-num">02</div>
+      <div class="sizing sizing-M">SIZING M · 1 QUARTER</div>
+      <h3 style="font-size:1.1rem;margin-bottom:.5rem">SÉCURISER la compliance continue comme prérequis</h3>
+      <p>18/18 AO. Universel mais 🏗️ — alertes docs périmés, intégration Provigis, RGPD/URSSAF. Minimum viable, pas surengineering.</p>
+    </div>
+
+    <div class="glass reco reco-3">
+      <div class="reco-num">03</div>
+      <div class="sizing sizing-S">SIZING S · 2 SEMAINES</div>
+      <h3 style="font-size:1.1rem;margin-bottom:.5rem">VALIDER avec 3 interviews de chefs de projet SI (prescripteurs) chez les clients prioritaires</h3>
+      <p>Cibles : ENGIE (score 4.8), ADP (4.5), Hermès (4.3) — les 3 clients les mieux documentés et les plus matures pour co-construire le produit. Confronter les 4 features validées à leur réalité terrain. 15 minutes suffisent à confirmer ou tuer une hypothèse.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ANNEXES ══════════════ -->
+<section id="annexes">
+  <div class="section-label">Données détaillées</div>
+  <div class="section-title">Annexes</div>
+
+  <!-- A1 Heatmap -->
+  <div class="tog-hd mt-3" onclick="tog(this)">A1 — Heatmap Capabilities (8 catégories × 18 AO)</div>
+  <div class="tog-ct">
+    <div class="glass-grid glass-grid-4" style="margin:.5rem 0">
+      <div class="glass" style="text-align:center;border-top:2px solid var(--fire)"><div style="font-size:1.8rem;font-weight:800">394</div><div style="font-size:.72rem;color:var(--text3)">CONFORMITÉ · 18/18 · 32🔥</div></div>
+      <div class="glass" style="text-align:center;border-top:2px solid var(--amber)"><div style="font-size:1.8rem;font-weight:800">261</div><div style="font-size:.72rem;color:var(--text3)">SOURCING · 18/18 · 33💎</div></div>
+      <div class="glass" style="text-align:center"><div style="font-size:1.8rem;font-weight:800">175</div><div style="font-size:.72rem;color:var(--text3)">FACTURATION · 18/18 · 15🔥</div></div>
+      <div class="glass" style="text-align:center"><div style="font-size:1.8rem;font-weight:800">111</div><div style="font-size:.72rem;color:var(--text3)">QUALITÉ · 13/18 · 10🔥</div></div>
+      <div class="glass" style="text-align:center"><div style="font-size:1.8rem;font-weight:800">95</div><div style="font-size:.72rem;color:var(--text3)">PORTAIL · 14/18 · 14💎</div></div>
+      <div class="glass" style="text-align:center"><div style="font-size:1.8rem;font-weight:800">87</div><div style="font-size:.72rem;color:var(--text3)">MISSIONS · 13/18 · 10🔥</div></div>
+      <div class="glass" style="text-align:center"><div style="font-size:1.8rem;font-weight:800">83</div><div style="font-size:.72rem;color:var(--text3)">REPORTING · 16/18 · 9💎</div></div>
+      <div class="glass" style="text-align:center"><div style="font-size:1.8rem;font-weight:800">37</div><div style="font-size:.72rem;color:var(--text3)">INTÉGRATION · 9/18 · 2🔥</div></div>
+    </div>
+  </div>
+
+  <!-- A2 Design Partners -->
+  <div class="tog-hd" onclick="tog(this)">A2 — Design Partners (14 OUI · 4 NON)</div>
+  <div class="tog-ct">
+    <div class="glass-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin:.5rem 0">
+      <div class="glass" style="text-align:center;border-top:2px solid var(--green);padding:1rem"><div style="font-size:1.4rem;font-weight:800;color:var(--green)">4.8</div><div style="font-size:.82rem;font-weight:600">ENGIE</div><div style="font-size:.65rem;color:var(--text3)">P1 · 16🔥 · 19 chaînes</div></div>
+      <div class="glass" style="text-align:center;border-top:2px solid var(--green);padding:1rem"><div style="font-size:1.4rem;font-weight:800;color:var(--green)">4.8</div><div style="font-size:.82rem;font-weight:600">RESAH</div><div style="font-size:.65rem;color:var(--text3)">P1 · 8🔥 · 18 chaînes</div></div>
+      <div class="glass" style="text-align:center;border-top:2px solid var(--green);padding:1rem"><div style="font-size:1.4rem;font-weight:800;color:var(--green)">4.5</div><div style="font-size:.82rem;font-weight:600">ADP</div><div style="font-size:.65rem;color:var(--text3)">P1 · 10🔥 · 17 chaînes</div></div>
+      <div class="glass" style="text-align:center;border-top:2px solid var(--green);padding:1rem"><div style="font-size:1.4rem;font-weight:800;color:var(--green)">4.3</div><div style="font-size:.82rem;font-weight:600">Hermès</div><div style="font-size:.65rem;color:var(--text3)">P1 · 9🔥 · 20 chaînes</div></div>
+      <div class="glass" style="text-align:center;border-top:2px solid var(--blue);padding:1rem"><div style="font-size:1.4rem;font-weight:800;color:var(--blue)">4.1</div><div style="font-size:.82rem;font-weight:600">BPCE 2026</div><div style="font-size:.65rem;color:var(--text3)">P1 · 6🔥</div></div>
+      <div class="glass" style="text-align:center;border-top:2px solid var(--blue);padding:1rem"><div style="font-size:1.4rem;font-weight:800;color:var(--blue)">4.1</div><div style="font-size:.82rem;font-weight:600">SGP</div><div style="font-size:.65rem;color:var(--text3)">P1 · 20 chaînes</div></div>
+      <div class="glass" style="text-align:center;border-top:2px solid var(--blue);padding:1rem"><div style="font-size:1.4rem;font-weight:800;color:var(--blue)">4.0</div><div style="font-size:.82rem;font-weight:600">Klésia</div><div style="font-size:.65rem;color:var(--text3)">P1 · 8🔥 · 21 chaînes</div></div>
+    </div>
+    <p class="mt-2 text-muted" style="font-size:.78rem">+ 7 P2 (Pernod Ricard, Bolloré, EGIS, Sanofi, BPCE Finance, DAE, RATP) · 4 NON (BPCE 2025, Imperial Brands, Atalian, SFIL)</p>
+  </div>
+
+  <!-- A5 Verbatims — loaded via JS (same data as previous versions) -->
+  <div class="tog-hd" onclick="tog(this)">A5 — Tous les verbatims 🔥 (94 frictions · 18 dossiers)</div>
+  <div class="tog-ct" id="a5"></div>
+
+  <!-- A6 Validation -->
+  <div class="tog-hd" onclick="tog(this)">A6 — Validation fréquence (21 features)</div>
+  <div class="tog-ct" id="a6"></div>
+</section>
+
+<div style="text-align:center;padding:3rem;font-size:.7rem;color:var(--text3)">
+  <div style="font-weight:800;font-size:.9rem;color:var(--text);letter-spacing:-.01em;margin-bottom:.3rem">freelance<span style="color:var(--blue)">.com</span></div>
+  Discovery Produit · Consolidation 18 AO grands comptes · Mars 2026
+</div>
+
+<script>
+function tog(el){el.classList.toggle('open');var c=el.nextElementSibling;if(c)c.classList.toggle('open')}
+
+/* ── NAV ACTIVE STATE ── */
+var sections=document.querySelectorAll('section[id]');
+var navLinks=document.querySelectorAll('nav a');
+window.addEventListener('scroll',function(){
+  var y=window.scrollY+100;
+  sections.forEach(function(s){
+    if(s.offsetTop<=y&&s.offsetTop+s.offsetHeight>y){
+      navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+s.id)});
+    }
+  });
+},{passive:true});
+
+/* ── A5 VERBATIMS ── */
+var V=[
+{c:"ENGIE",n:16,f:[
+{id:"F-01",v:"\"Coverage of needs in terms of profiles and technologies [...] being the most important aspects\"",s:"CofRFP p.9",cat:"SOURCING",r:"Gaps couverture vécus"},
+{id:"F-02",v:"\"The several IT Services categories are mandatory applicable without any modifications\"",s:"App.4 §6.9",cat:"SOURCING",r:"Nomenclature imposée"},
+{id:"F-03",v:"\"not possible to sub-contract the Services to a classic IT Services company\"",s:"CofRFP p.11",cat:"CONFORMITÉ",r:"Anti bait-and-switch"},
+{id:"F-04",v:"\"total percentage of activities subcontracted must not exceed 30%\"",s:"App.11",cat:"CONFORMITÉ",r:"Sous-traitance limitée"},
+{id:"F-05",v:"\"response rate to Requests for Service of 90%\" vs \"95%\"",s:"App.4 §14.3",cat:"SOURCING",r:"Contradiction SLA"},
+{id:"F-06",v:"\"Services shall be provided solely by assigned employee(s)\"",s:"FW §12",cat:"QUALITÉ",r:"Anti remplacement"},
+{id:"F-07",v:"Mark-up dégressif : 15% → 11% (>7M)",s:"Price Grid",cat:"FACTURATION",r:"Benchmark marché FL"},
+{id:"F-08",v:"\"financial conditions are firm for the initial duration\"",s:"App.2 §III",cat:"FACTURATION",r:"Prix fixes 3 ans"},
+{id:"F-09",v:"\"100% of selected resources must start on the PO date\"",s:"App.4 §14.3",cat:"MISSIONS",r:"Zéro tolérance"},
+{id:"F-10",v:"\"compatible with OKTA (SAML v2)\"",s:"Security Quest.",cat:"INTÉGRATION",r:"SSO obligatoire"},
+{id:"F-11",v:"9 thèmes sécurité : 8/9 poids \"Key\"",s:"Cyber Eval.",cat:"CONFORMITÉ",r:"Sécurité non-négociable"},
+{id:"F-12",v:"\"commit to ENGIE's GDPR clause as it stands\" — 80/100",s:"Privacy §2.1",cat:"CONFORMITÉ",r:"DPA quasi-obligatoire"},
+{id:"F-13",v:"\"Penalties P = D × 500€\" reporting — \"No tolerance\"",s:"App.4 §15",cat:"REPORTING",r:"500€/j retard"},
+{id:"F-14",v:"\"Remove a Service Provider [...] no indemnities\"",s:"App.4 §12.1",cat:"QUALITÉ",r:"Dynamic referencing"},
+{id:"F-15",v:"\"30 000€ in case of non respect\" CSR",s:"App.4 §15",cat:"CONFORMITÉ",r:"CSR contractuelle"},
+{id:"F-16",v:"\"pay within sixty (60) days\"",s:"FW §11",cat:"FACTURATION",r:"Paiement 60j"}
+]},
+{c:"ADP",n:10,f:[
+{id:"F1",v:"\"La contractualisation actuelle ne sécurise pas l'accès à ces experts\"",s:"CCTP §1.1.1",cat:"SOURCING",r:"Raison d'être de l'AO"},
+{id:"F2",v:"\"Régler le(s) freelance(s) dans un délai de 15 jours\"",s:"RC §5",cat:"FACTURATION",r:"Triple signal paiement"},
+{id:"F3",v:"\"Les vulnérabilités majeures devront être corrigées\"",s:"CCTP §4.3",cat:"CONFORMITÉ",r:"Sécurité éliminatoire"},
+{id:"F4",v:"\"Pas de montant minimum\" — 0€ garanti",s:"Marché Art 5.2",cat:"FACTURATION",r:"Aucune garantie volume"},
+{id:"F5",v:"\"Signer cet engagement à chacun des membres de son personnel\"",s:"Mesures Sécu §1",cat:"CONFORMITÉ",r:"COBOSI individuel"},
+{id:"F6",v:"Résiliation sans mise en demeure : documents inexacts",s:"CCAG Art 38.3",cat:"CONFORMITÉ",r:"5 causes résiliation"},
+{id:"F7",v:"\"Pénalité de 100€ HT par jour ouvré de retard\"",s:"Marché Art 13",cat:"SOURCING",r:"Pénalité dès J+1"},
+{id:"F8",v:"\"Best practices Agile Scrum et Lean startup\"",s:"RC §5",cat:"MISSIONS",r:"Partenaire Agile exigé"},
+{id:"F9",v:"Trésorerie ~1.5M€ requise si hub dominant",s:"Marché Art 5.2",cat:"FACTURATION",r:"Barrière financière"},
+{id:"F10",v:"\"Sous-traitance sans acceptation = faute grave\"",s:"CCAG Art 13",cat:"CONFORMITÉ",r:"Sous-traitance = résiliation"}
+]},
+{c:"Bolloré",n:10,f:[
+{id:"F1",v:"\"SI extrêmement hétérogène couvrant 4 générations technologiques\"",s:"Annexe 1",cat:"SOURCING",r:"Legacy+moderne"},
+{id:"F2",v:"\"Le panel nécessite d'être rationalisé\"",s:"RC §1.6.1",cat:"REPORTING",r:"Motivation AO"},
+{id:"F3",v:"Grille notation RFI révélée — 50% = capacité opérationnelle",s:"Annexe 4",cat:"REPORTING",r:"Transparence éval."},
+{id:"F4",v:"\"% sous-traitance >20% = score 1/3\"",s:"Annexe 4",cat:"CONFORMITÉ",r:"Risque structurel FC"},
+{id:"F5",v:"\"Certification éditeurs\" — min 4 parmi Microsoft, SAP...",s:"Annexe 4",cat:"CONFORMITÉ",r:"10% du score"},
+{id:"F6",v:"Couverture multi-domaines exigée",s:"Annexe 4",cat:"SOURCING",r:"Polyvalence"},
+{id:"F7",v:"\"si NON = sous traitance\" — définition binaire",s:"RC §3.14",cat:"CONFORMITÉ",r:"Pas de nuance"},
+{id:"F8",v:"\"Indemniser tout dommage\" — aucun plafond",s:"RC §3.8",cat:"CONFORMITÉ",r:"Responsabilité illimitée"},
+{id:"F9",v:"\"Remet en cause tout accord ou contrat en cours\"",s:"RC §1.1",cat:"MISSIONS",r:"Novation contrats"},
+{id:"F10",v:"\"Rupture technologique [...] résiliation\"",s:"RC §3.5",cat:"QUALITÉ",r:"Clause sortie tech"}
+]},
+{c:"Hermès",n:9,f:[
+{id:"1",v:"\"Sourcés et portés par une quinzaine de sociétés\"",s:"CDC §2.2",cat:"REPORTING",r:"Raison d'être AO"},
+{id:"2",v:"\"Optimiser les dépenses via harmonisation\"",s:"CDC §2",cat:"FACTURATION",r:"Objectif #1 financier"},
+{id:"3",v:"\"Pilotage du référencement au niveau des Achats\"",s:"CDC §2",cat:"REPORTING",r:"Frustration Achats"},
+{id:"4",v:"\"Annuler à tout moment et sans frais une Commande\"",s:"Contrat 5.2",cat:"MISSIONS",r:"Risque prestataire"},
+{id:"5",v:"\"Aucune obligation de passer des Commandes\"",s:"Contrat 5.1",cat:"QUALITÉ",r:"Réf. ≠ business"},
+{id:"6",v:"\"Le tiers du prix = cession exclusive PI\"",s:"Contrat 11.2.2",cat:"CONFORMITÉ",r:"1/3 prix = PI"},
+{id:"7",v:"\"Pertes d'image ne seront pas indirects\"",s:"Contrat 20",cat:"QUALITÉ",r:"Clause luxe"},
+{id:"8",v:"Taux pré-remplis 15% sourcing / 2.9% portage",s:"XLSX",cat:"FACTURATION",r:"FRAGILE"},
+{id:"9",v:"\"Réponses aux clauses = critère de sélection\"",s:"CDC §3.1",cat:"CONFORMITÉ",r:"Marge négo"}
+]},
+{c:"BPCE Finance",n:8,f:[{id:"F1",v:"\"Attention qualité des DC envoyés\"",s:"A2",cat:"SOURCING",r:"Anti-spam CV"},{id:"F2",v:"\"Référencement actuel montre ses limites\"",s:"A2",cat:"QUALITÉ",r:"Renouvellement"},{id:"F3",v:"\"Prix fermes et définitifs\"",s:"A2",cat:"FACTURATION",r:"Prix gelés"},{id:"F4",v:"\"Rang 1 à Rang 2 voire exclu\"",s:"A2",cat:"QUALITÉ",r:"Ranking dynamique"},{id:"F5",v:"\"Pénalité non libératoire si >5j\"",s:"Contrat §2.4",cat:"MISSIONS",r:"1 TJ/jour"},{id:"F6",v:"\"Résilier sans faute sans indemnité\"",s:"Contrat §3.5.3",cat:"CONFORMITÉ",r:"Sortie unilatérale"},{id:"F7",v:"\"Sous-traiter max 15%\"",s:"A2",cat:"CONFORMITÉ",r:"Limite"},{id:"F8",v:"\"Renoncent à l'article 1195\"",s:"Contrat §3.7.6",cat:"FACTURATION",r:"Pas d'imprévision"}]},
+{c:"Klésia",n:8,f:[{id:"F1",v:"\"Matching (algorithme, IA...) entre vivier et missions\"",s:"RC p.9",cat:"SOURCING",r:"IA demandée"},{id:"F2",v:"\"5+ non-réponses = résiliation pour faute\"",s:"CCA 5.3",cat:"MISSIONS",r:"Non-réponse = faute"},{id:"F3",v:"\"Prix fermes, forfaitaires, non révisables\"",s:"CCA 23.1",cat:"FACTURATION",r:"Gelés max"},{id:"F4",v:"\"Obligation de résultat\"",s:"CCA 9.11",cat:"MISSIONS",r:"Résultat"},{id:"F5",v:"\"Cession PI la plus étendue, exclusive\"",s:"CCA 19.4.1",cat:"CONFORMITÉ",r:"PI maximale"},{id:"F6",v:"\"Criticité 1\" + DORA + ISO 27002",s:"SSI",cat:"CONFORMITÉ",r:"Régulation"},{id:"F7",v:"\"Note < moyenne = éliminatoire\"",s:"RC p.10",cat:"QUALITÉ",r:"Éliminatoire"},{id:"F8",v:"\"Responsabilité ≥ 3× le prix\"",s:"CCA 24",cat:"CONFORMITÉ",r:"3× prix"}]},
+{c:"RESAH",n:7,f:[{id:"F1",v:"\"Aucune exclusivité au bénéfice du Titulaire\"",s:"CCTP Art.1",cat:"QUALITÉ",r:"Pas d'exclu"},{id:"F2",v:"\"Plateforme testée pendant 45 jours minimum\"",s:"RC 10.2",cat:"PORTAIL",r:"Plateforme IS product"},{id:"F3",v:"\"Système à haut risque au sens AI Act\"",s:"CCAP 5.4",cat:"CONFORMITÉ",r:"AI Act"},{id:"F4",v:"\"Retard >60j = résiliation\" + 100€/j",s:"CCAP 15.1.1",cat:"PORTAIL",r:"MEO obligatoire"},{id:"F5",v:"\"Absence de réponse = note zéro !\"",s:"RC 9.2",cat:"CONFORMITÉ",r:"Zéro tolérance"},{id:"F6",v:"\"Obligation de résultat\"",s:"CCAP 5.3",cat:"MISSIONS",r:"Résultat"},{id:"F7",v:"\"P = V×R/3000 [...] plafond 30%\"",s:"CCAP 15.1.2",cat:"MISSIONS",r:"Pénalités plafonnées"}]},
+{c:"BPCE 2026",n:6,f:[{id:"F1",v:"\"Taux de conformité = indicateur central\"",s:"A2",cat:"SOURCING",r:"Anti-bait-and-switch"},{id:"F2",v:"\"Sous-traiter max 15%, second rang interdit\"",s:"Contrat §3.7.2",cat:"CONFORMITÉ",r:"Portage vs ST"},{id:"F3",v:"\"Prix plafonds fermes\" + renonc. art. 1195",s:"Contrat §2.7.1",cat:"FACTURATION",r:"Gelés 5 ans"},{id:"F4",v:"\"Résilier sans faute, 30j, sans indemnité\" — MAJUSCULES",s:"Contrat §3.5.3",cat:"CONFORMITÉ",r:"Sortie unilatérale"},{id:"F5",v:"\"Pénalité = prix unitaire par jour de retard\"",s:"Contrat §2.4",cat:"MISSIONS",r:"1 TJ/jour >5j"},{id:"F6",v:"\"KPI et SLA non négociables\" + ranking",s:"A2",cat:"REPORTING",r:"Performance obligatoire"}]},
+{c:"Pernod Ricard",n:6,f:[{id:"F1",v:"\"Highly heterogeneous internal practices\"",s:"RFP p.9",cat:"QUALITÉ",r:"Hétérogénéité"},{id:"F4",v:"\"Recourse to this type of services is not always a success\"",s:"RFP p.9",cat:"PORTAIL",r:"Plateformes FL échouent"},{id:"F2",v:"\"Compliance maturity is considered too low\"",s:"RFP p.9",cat:"CONFORMITÉ",r:"Maturité insuffisante"},{id:"F7",v:"\"No volume commitment\" + \"no supplier lock-in\"",s:"RFP p.17",cat:"FACTURATION",r:"Aucun engagement"},{id:"F12",v:"\"Compliance rate below 64% = not compliant\"",s:"GDPR",cat:"CONFORMITÉ",r:"Seuil RGPD"},{id:"F13",v:"36% questions RGPD = transferts hors EEE",s:"GDPR",cat:"CONFORMITÉ",r:"Focus data transfer"}]},
+{c:"Imperial Brands",n:5,f:[{id:"F1",v:"\"60 JOURS DATE DE FACTURE — cliquer sur Oui\"",s:"BRIEF p7",cat:"FACTURATION",r:"60j imposés"},{id:"F2",v:"\"Ne soient pas divulguées sans accord express\"",s:"NDA Art.3.f",cat:"CONFORMITÉ",r:"NDA cascadée"},{id:"F3",v:"\"Respecter process SRM et E-invoicing\"",s:"BRIEF p7",cat:"INTÉGRATION",r:"Basware"},{id:"F4",v:"\"S'interdisent de confier à un tiers\"",s:"CGA Art.18",cat:"CONFORMITÉ",r:"ST interdite"},{id:"F5",v:"\"Depuis plus de 5 ans, chaque direction passe par notre prestataire\"",s:"BRIEF p5",cat:"SOURCING",r:"Remise en concurrence"}]},
+{c:"RATP",n:4,f:[{id:"F1",v:"\"Délai maximum de 48h, 3 à 6 profils\"",s:"AC 2.3",cat:"SOURCING",r:"SLA 48h"},{id:"F2",v:"\"P = 1% × montant × jours de retard\"",s:"AC 20.2",cat:"SOURCING",r:"Pénalité"},{id:"F3",v:"BPU 3 colonnes : TJM / Frais plateforme / Coût total",s:"BPU",cat:"FACTURATION",r:"Mark-up transparent"},{id:"F4",v:"\"Cède à titre exclusif la totalité des droits de PI\"",s:"AC Art.5",cat:"CONFORMITÉ",r:"PI totale"}]},
+{c:"Sanofi",n:3,f:[{id:"F1",v:"Volet RFI Sourcing Platform = VIDE",s:"NOTES_01",cat:"SOURCING",r:"FC n'a pas rempli"},{id:"F2",v:"\"Platform or dashboard?\" — \"Planned\"",s:"NOTES_01",cat:"PORTAIL",r:"Dashboard absent"},{id:"F3",v:"\"DPA based on SANOFI's Templates\"",s:"NOTES_05",cat:"CONFORMITÉ",r:"DPA imposé"}]},
+{c:"Atalian",n:2,f:[{id:"F2",v:"\"Mis en concurrence pour les 2 premières demandes\"",s:"Notes RFI",cat:"SOURCING",r:"Test grandeur nature"},{id:"F13",v:"\"Ne tolère aucune forme de corruption\"",s:"Code p.8",cat:"CONFORMITÉ",r:"Sapin II"}]}
+];
+(function(){
+  var h='';
+  V.forEach(function(d){
+    h+='<div class="tog-hd" onclick="tog(this)">'+d.c+' — '+d.n+' 🔥</div><div class="tog-ct">';
+    d.f.forEach(function(f){
+      h+='<div class="friction"><strong>'+f.id+'</strong> '+f.v+' <span class="f-src">— '+f.s+'</span> <span class="f-cat">'+f.cat+'</span>';
+      if(f.r)h+='<div class="f-rev">→ '+f.r+'</div>';
+      h+='</div>';
+    });
+    h+='</div>';
+  });
+  ['BPCE 2025','DAE','EGIS','SFIL','SGP'].forEach(function(c){
+    h+='<div class="tog-hd" onclick="tog(this)">'+c+' — 0 🔥</div><div class="tog-ct"><p style="font-size:.8rem;color:var(--text3);padding:.5rem">Aucune friction 🔥 identifiée.</p></div>';
+  });
+  document.getElementById('a5').innerHTML=h;
+})();
+
+/* ── A6 ── */
+(function(){
+  var R=[
+    ["Compliance continue","18/18","100%","6.2","CONFORMITÉ","✅ VALIDÉ"],
+    ["Dashboard KPI temps réel","16/18","89%","7.3","REPORTING","✅ VALIDÉ"],
+    ["Vivier actif","15/18","83%","8.0","SOURCING","✅ VALIDÉ"],
+    ["Matching IA","12/18","67%","9.7","SOURCING","✅ VALIDÉ"],
+    ["Paiement anticipé FL","10/18","56%","6.6","FACTURATION","🔄 PARTIEL"],
+    ["Pricing transparent","10/18","56%","5.9","FACTURATION","🔄 PARTIEL"],
+    ["Shortlist auto","9/18","50%","7.2","SOURCING","🔄 PARTIEL"],
+    ["Conformité SSI","9/18","50%","6.9","MISSIONS","🔄 PARTIEL"],
+    ["Clauses PI","8/18","44%","5.9","CONFORMITÉ","🔄 PARTIEL"],
+    ["Portail soumission CV","8/18","44%","8.5","PORTAIL","🔄 PARTIEL"],
+    ["Onboarding compliance","6/18","33%","5.1","CONFORMITÉ","🔄 PARTIEL"],
+    ["Intégration API VMS","5/18","28%","6.8","INTÉGRATION","❓"],
+    ["Remplacement rapide","5/18","28%","6.7","MISSIONS","❓"],
+    ["Pricing résilient","5/18","28%","5.6","FACTURATION","❓"],
+    ["NDA / e-signature","5/18","28%","6.5","SOURCING","❓"],
+    ["Référentiel TJM","4/18","22%","7.7","FACTURATION","❓"],
+    ["Self-service / UX","4/18","22%","9.7","PORTAIL","❓"],
+    ["Notation post-mission","4/18","22%","7.4","QUALITÉ","❓"],
+    ["Conduite changement","3/18","17%","8.8","QUALITÉ","❓"],
+    ["Intégration Basware","2/18","11%","6.0","INTÉGRATION","❓"],
+    ["Pré-screening","2/18","11%","7.8","QUALITÉ","❓"]
+  ];
+  var h='<div style="margin:.5rem 0">';
+  R.forEach(function(r,i){
+    var pct=parseInt(r[2]);
+    var col=r[5].indexOf('VALIDÉ')>-1?'var(--green)':r[5].indexOf('PARTIEL')>-1?'var(--amber)':'var(--text3)';
+    h+='<div style="display:grid;grid-template-columns:1fr 55px 55px 100px;align-items:center;gap:.8rem;padding:.5rem .8rem;border-radius:8px;margin:.15rem 0;font-size:.8rem" onmouseover="this.style.background=\'var(--glass)\'" onmouseout="this.style.background=\'transparent\'">';
+    h+='<div style="font-weight:500">'+r[0]+' <span style="font-size:.6rem;font-weight:700;letter-spacing:.06em;padding:.1rem .4rem;border-radius:4px;background:var(--blue-glow);color:var(--blue);margin-left:.3rem">'+r[4]+'</span></div>';
+    h+='<div class="font-mono" style="color:var(--text3)">'+r[1]+'</div>';
+    h+='<div class="font-mono" style="color:var(--text3)">'+r[3]+'</div>';
+    h+='<div style="display:flex;align-items:center;gap:.4rem"><div style="flex:1;height:6px;background:rgba(0,0,0,.04);border-radius:3px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+col+';border-radius:3px"></div></div><span style="font-size:.7rem;color:'+col+';font-weight:600;white-space:nowrap">'+r[5]+'</span></div>';
+    h+='</div>';
+  });
+  h+='</div>';
+  document.getElementById('a6').innerHTML=h;
+})();
+</script>
+</body>
+</html>
